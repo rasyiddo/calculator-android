@@ -53,6 +53,27 @@ fun CalculatorScreen() {
         mutableStateOf(false)
     }
 
+    fun calculate(
+        first: Double,
+        second: Double,
+        operation: String
+    ): Double? {
+
+        return when (operation) {
+            "+" -> first + second
+            "−" -> first - second
+            "×" -> first * second
+            "÷" -> {
+                if (second != 0.0) {
+                    first / second
+                } else {
+                    null
+                }
+            }
+            else -> null
+        }
+    }
+
     fun handleButtonClick(button: String) {
 
         when {
@@ -87,9 +108,43 @@ fun CalculatorScreen() {
 
             // Tombol operator
             button in listOf("+", "−", "×", "÷") -> {
-                firstNumber = display.toDoubleOrNull()
-                operator = button
-                isEnteringSecondNumber = true
+
+                val currentNumber = display.toDoubleOrNull()
+
+                if (firstNumber == null) {
+
+                    firstNumber = currentNumber
+                    operator = button
+                    isEnteringSecondNumber = true
+
+                } else if (operator != null && currentNumber != null) {
+
+                    val result = calculate(
+                        firstNumber!!,
+                        currentNumber,
+                        operator!!
+                    )
+
+                    if (result != null) {
+
+                        display = if (result % 1.0 == 0.0) {
+                            result.toInt().toString()
+                        } else {
+                            result.toString()
+                        }
+
+                        firstNumber = result
+                        operator = button
+                        isEnteringSecondNumber = true
+
+                    } else {
+
+                        display = "Error"
+                        firstNumber = null
+                        operator = null
+                        isEnteringSecondNumber = false
+                    }
+                }
             }
 
             // Tombol sama dengan
@@ -97,37 +152,37 @@ fun CalculatorScreen() {
 
                 val secondNumber = display.toDoubleOrNull()
 
-                if (firstNumber != null &&
+                if (
+                    firstNumber != null &&
                     secondNumber != null &&
                     operator != null
                 ) {
 
-                    val result = when (operator) {
-                        "+" -> firstNumber!! + secondNumber
-                        "−" -> firstNumber!! - secondNumber
-                        "×" -> firstNumber!! * secondNumber
-                        "÷" -> {
-                            if (secondNumber != 0.0) {
-                                firstNumber!! / secondNumber
-                            } else {
-                                null
-                            }
-                        }
-                        else -> null
-                    }
+                    val result = calculate(
+                        firstNumber!!,
+                        secondNumber,
+                        operator!!
+                    )
 
                     if (result != null) {
+
                         display = if (result % 1.0 == 0.0) {
                             result.toInt().toString()
                         } else {
                             result.toString()
                         }
-                    } else {
-                        display = "Error"
-                    }
 
-                    firstNumber = null
-                    operator = null
+                        firstNumber = null
+                        operator = null
+                        isEnteringSecondNumber = false
+
+                    } else {
+
+                        display = "Error"
+                        firstNumber = null
+                        operator = null
+                        isEnteringSecondNumber = false
+                    }
                 }
             }
         }
