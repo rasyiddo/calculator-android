@@ -42,6 +42,29 @@ fun CalculatorScreen() {
         mutableStateOf("0")
     }
 
+    fun handleButtonClick(button: String) {
+
+        when {
+            button.all { it.isDigit() } -> {
+                display = if (display == "0") {
+                    button
+                } else {
+                    display + button
+                }
+            }
+
+            button == "." -> {
+                if (!display.contains(".")) {
+                    display += "."
+                }
+            }
+
+            button == "AC" -> {
+                display = "0"
+            }
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -65,67 +88,27 @@ fun CalculatorScreen() {
 
         CalculatorRow(
             buttons = listOf("AC", "%", "÷", "×"),
-            onButtonClick = { button ->
-                if (button.all { it.isDigit() }) {
-                    display = if (display == "0") {
-                        button
-                    } else {
-                        display + button
-                    }
-                }
-            }
+            onButtonClick = ::handleButtonClick
         )
 
         CalculatorRow(
             buttons = listOf("7", "8", "9", "−"),
-            onButtonClick = { button ->
-                if (button.all { it.isDigit() }) {
-                    display = if (display == "0") {
-                        button
-                    } else {
-                        display + button
-                    }
-                }
-            }
+            onButtonClick = ::handleButtonClick
         )
 
         CalculatorRow(
             buttons = listOf("4", "5", "6", "+"),
-            onButtonClick = { button ->
-                if (button.all { it.isDigit() }) {
-                    display = if (display == "0") {
-                        button
-                    } else {
-                        display + button
-                    }
-                }
-            }
+            onButtonClick = ::handleButtonClick
         )
 
         CalculatorRow(
             buttons = listOf("1", "2", "3", "="),
-            onButtonClick = { button ->
-                if (button.all { it.isDigit() }) {
-                    display = if (display == "0") {
-                        button
-                    } else {
-                        display + button
-                    }
-                }
-            }
+            onButtonClick = ::handleButtonClick
         )
 
         CalculatorRow(
             buttons = listOf("0", ".", ""),
-            onButtonClick = { button ->
-                if (button.all { it.isDigit() }) {
-                    display = if (display == "0") {
-                        button
-                    } else {
-                        display + button
-                    }
-                }
-            }
+            onButtonClick = ::handleButtonClick
         )
     }
 }
