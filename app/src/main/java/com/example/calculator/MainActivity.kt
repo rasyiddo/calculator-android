@@ -41,10 +41,19 @@ fun CalculatorScreen() {
     var display by remember {
         mutableStateOf("0")
     }
+    var firstNumber by remember {
+        mutableStateOf<Double?>(null)
+    }
+
+    var operator by remember {
+        mutableStateOf<String?>(null)
+    }
 
     fun handleButtonClick(button: String) {
 
         when {
+
+            // Tombol angka
             button.all { it.isDigit() } -> {
                 display = if (display == "0") {
                     button
@@ -53,14 +62,64 @@ fun CalculatorScreen() {
                 }
             }
 
+            // Tombol decimal
             button == "." -> {
                 if (!display.contains(".")) {
                     display += "."
                 }
             }
 
+            // Tombol AC
             button == "AC" -> {
                 display = "0"
+                firstNumber = null
+                operator = null
+            }
+
+            // Tombol operator
+            button in listOf("+", "−", "×", "÷") -> {
+                firstNumber = display.toDoubleOrNull()
+                operator = button
+                display = "0"
+            }
+
+            // Tombol sama dengan
+            button == "=" -> {
+
+                val secondNumber = display.toDoubleOrNull()
+
+                if (firstNumber != null &&
+                    secondNumber != null &&
+                    operator != null
+                ) {
+
+                    val result = when (operator) {
+                        "+" -> firstNumber!! + secondNumber
+                        "−" -> firstNumber!! - secondNumber
+                        "×" -> firstNumber!! * secondNumber
+                        "÷" -> {
+                            if (secondNumber != 0.0) {
+                                firstNumber!! / secondNumber
+                            } else {
+                                null
+                            }
+                        }
+                        else -> null
+                    }
+
+                    if (result != null) {
+                        display = if (result % 1.0 == 0.0) {
+                            result.toInt().toString()
+                        } else {
+                            result.toString()
+                        }
+                    } else {
+                        display = "Error"
+                    }
+
+                    firstNumber = null
+                    operator = null
+                }
             }
         }
     }
