@@ -49,13 +49,21 @@ fun CalculatorScreen() {
         mutableStateOf<String?>(null)
     }
 
+    var isEnteringSecondNumber by remember {
+        mutableStateOf(false)
+    }
+
     fun handleButtonClick(button: String) {
 
         when {
 
             // Tombol angka
             button.all { it.isDigit() } -> {
-                display = if (display == "0") {
+
+                display = if (isEnteringSecondNumber) {
+                    isEnteringSecondNumber = false
+                    button
+                } else if (display == "0") {
                     button
                 } else {
                     display + button
@@ -74,13 +82,14 @@ fun CalculatorScreen() {
                 display = "0"
                 firstNumber = null
                 operator = null
+                isEnteringSecondNumber = false
             }
 
             // Tombol operator
             button in listOf("+", "−", "×", "÷") -> {
                 firstNumber = display.toDoubleOrNull()
                 operator = button
-                display = "0"
+                isEnteringSecondNumber = true
             }
 
             // Tombol sama dengan
