@@ -23,6 +23,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.calculator.ui.theme.CalculatorTheme
+import androidx.compose.foundation.background
+import androidx.compose.material3.MaterialTheme
+import android.content.res.Configuration
+import androidx.compose.ui.tooling.preview.Preview
+
 
 class MainActivity : ComponentActivity() {
 
@@ -30,11 +36,12 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            CalculatorScreen()
+            CalculatorTheme {
+                CalculatorScreen()
+            }
         }
     }
 }
-
 @Composable
 fun CalculatorScreen() {
 
@@ -191,6 +198,7 @@ fun CalculatorScreen() {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
             .padding(16.dp),
         verticalArrangement = Arrangement.Bottom,
         horizontalAlignment = Alignment.CenterHorizontally
@@ -199,6 +207,7 @@ fun CalculatorScreen() {
         Text(
             text = display,
             fontSize = 48.sp,
+            color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
@@ -272,5 +281,22 @@ fun CalculatorRow(
                 )
             }
         }
+    }
+}
+
+@Preview(
+    name = "Light Mode",
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_NO
+)
+@Preview(
+    name = "Dark Mode",
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+fun CalculatorPreview() {
+    CalculatorTheme {
+        CalculatorScreen()
     }
 }
